@@ -432,7 +432,7 @@ footer .redes svg{width:20px;height:20px;color:#fff}
   <div class="fundo" data-par="0.18"></div>
   <div class="wrap">
     <span class="tag rv">Destaques</span>
-    <h2 class="anton rv d1">Direto da <em>chapa.</em></h2>
+    <h2 class="anton rv d1" id="chapaTit">Direto da <em>chapa.</em></h2>
     <p class="lead rv d2" id="chapaLead"></p>
     <div class="prensados rv d3" id="prensados"></div>
   </div>
@@ -908,6 +908,7 @@ if (AN.length >= 2) {
     for (let r = 0; pega.length < 4 && filas.some(f => f.length > r); r++) filas.forEach(f => { if (f[r] && pega.length < 4) pega.push(f[r]); });
   }
   if (!pega.length) { $('#chapa').remove(); return; }
+  if (L.chapaTitulo) $('#chapaTit').innerHTML = L.chapaTitulo;
   const lead = $('#chapaLead'); lead.textContent = 'Alguns lanches do nosso cardápio.';
   const box = $('#prensados'); if (!usaFoto) box.classList.add('sf');
   box.innerHTML = pega.map(i => { const u = pedirItem(i) || '#cardapio';

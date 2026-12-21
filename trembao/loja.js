@@ -58,6 +58,11 @@ window.LOJA={
   "0": []
  },
  "logoArquivo": "perfil_uairango.png",
+ "fotosHero": [
+  "pao-com-pernil-ao-molho",
+  "pao-com-linguica-toscana",
+  "pao-com-calabresa-frita"
+ ],
  "horarioTexto": [
   "Segunda a sexta: 7h30 às 18h",
   "Sábado: 7h30 às 17h",

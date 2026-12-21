@@ -348,6 +348,15 @@ footer .redes svg{width:20px;height:20px;color:#fff}
 .zap.on{opacity:1;pointer-events:auto}
 .zap:hover{transform:scale(1.08)}
 .zap svg{width:30px;height:30px;color:#fff}
+/* fotosHero: loja que não é hamburgueria -> fotos reais dos lanches no lugar da ilustração */
+.burger3d.fotos{aspect-ratio:1;height:min(62svh,560px)}
+.h-palco:has(.burger3d.fotos) .contorno{display:none}
+.burger3d.fotos .foto{position:absolute;inset:0;border-radius:28px;overflow:hidden;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.08)}
+.burger3d.fotos .foto.on{opacity:1;transform:translateZ(40px) scale(1) rotate(0)}
+.burger3d.fotos .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.burger3d.fotos .foto span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:800;color:#fff;font-size:17px;letter-spacing:.02em}
+@media (max-width:700px){.burger3d.fotos{height:auto;width:min(84vw,440px)}.h-palco:has(.burger3d.fotos) .h-titulo{display:none}}
+#intro .i-burger.foto{aspect-ratio:1;object-fit:cover;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -723,7 +732,15 @@ function analisa(i){
   for (const [k, v] of Object.entries(ING)) { const m = d.match(v.re); if (m) r[k] = {t: v.nome(m[0]), s: trecho(i.desc, v.re)}; }
   return r;
 }
-const ESCOLHA = (function(){
+const FH = (L.fotosHero || []).map(porCod).filter(i => i && i.foto); // fotos reais no hero (sem ilustração de hambúrguer)
+function montaFotos(el, lista){
+  el.classList.add('fotos');
+  const gira = document.createElement('div'); gira.className = 'gira';
+  const fr = lista.map((i, k) => { const d = document.createElement('div'); d.className = 'foto' + (k ? '' : ' on');
+    d.innerHTML = `<img src="${esc(i.foto)}" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span>`; gira.appendChild(d); return d; });
+  el.appendChild(gira); return {gira, fr, k:0};
+}
+const ESCOLHA = FH.length ? null : (function(){
   const fixo = L.porDentro ? porCod(L.porDentro) : null;
   if (fixo && fixo.desc) { const a = analisa(fixo); if (['pao','carne','queijo','bacon','alface','tomate'].filter(k => a[k]).length >= 2) return {i: fixo, a}; }
   let melhor = null, nota = 0;
@@ -767,8 +784,8 @@ if (ESCOLHA) {
 })();
 
 /* ================= HERO ================= */
-const hero = montaBurger($('#heroBurger'));
-poseBurger(hero, false);
+const hero = FH.length ? montaFotos($('#heroBurger'), FH) : montaBurger($('#heroBurger'));
+if (!FH.length) poseBurger(hero, false);
 const hb = $('#heroBurger');
 AN.forEach(r => {
   if (r.n === 'tomate' && AN.some(x => x.n === 'alface')) return; // perto demais do alface
@@ -780,7 +797,7 @@ hb.querySelectorAll('.rotulo').forEach(d => {
   d.style.top = ((c.y + c.h*.45 - Y0)/CH*100) + '%'; d.style.left = '96%';
 });
 let heroAberto = false;
-function cicloHero(){ heroAberto = !heroAberto; poseBurger(hero, heroAberto); hb.classList.toggle('aberto', heroAberto); }
+function cicloHero(){ if (hero.fr) { hero.fr[hero.k].classList.remove('on'); hero.k = (hero.k + 1) % hero.fr.length; hero.fr[hero.k].classList.add('on'); return; } heroAberto = !heroAberto; poseBurger(hero, heroAberto); hb.classList.toggle('aberto', heroAberto); }
 let mx = 0, my = 0, tx = 0, ty = 0;
 addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
 (function tilt(){
@@ -1064,7 +1081,7 @@ addEventListener('scroll', rolou, {passive:true}); rolou();
   if (q.has('semintro')) { intro.remove(); document.body.classList.remove('travado'); setTimeout(cicloHero, 300); return; }
   $('#pular').onclick = fim;
   const ped = intro.querySelector('.i-pedacos');
-  const voo = CAMADAS.map((c,k) => {
+  const voo = (FH.length ? [] : CAMADAS).map((c,k) => {
     const im = new Image(); im.src = `img/camadas/${c.n}.webp`;
     Object.assign(im.style, {left:((c.x-X0)/CW*100)+'%', top:((c.y-Y0)/CH*100)+'%', width:(c.w/CW*100)+'%'});
     ped.appendChild(im);
@@ -1092,6 +1109,7 @@ addEventListener('scroll', rolou, {passive:true}); rolou();
     requestAnimationFrame(loop);
   })();
   const burger = intro.querySelector('.i-burger');
+  if (FH.length) { burger.src = FH[0].foto; burger.classList.add('foto'); }
   const T = (ms, f) => setTimeout(() => { if (!acabou) f(); }, ms);
   T(150, () => intro.querySelector('.i-brilho').style.opacity = 1);
   T(450, () => burger.classList.add('voa'));

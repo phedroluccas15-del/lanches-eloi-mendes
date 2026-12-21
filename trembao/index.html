@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ô Trem Bão, Uai · Cardápio e pedidos</title>
-<meta name="description" content="Ô Trem Bão, Uai, lanchonete em Varginha. Veja o cardápio e peça online.">
+<meta name="description" content="Ô Trem Bão, Uai, lanchonete em Elói Mendes. Veja o cardápio e peça online.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#463001">
 <link rel="icon" href="img/logo.webp">
@@ -739,6 +739,11 @@ function montaFotos(el, lista){
   const fr = lista.map((i, k) => { const d = document.createElement('div'); d.className = 'foto' + (k ? '' : ' on');
     d.innerHTML = `<img src="${esc(i.foto)}" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span>`; gira.appendChild(d); return d; });
   el.appendChild(gira); return {gira, fr, k:0};
+}
+// fundos próprios (loja sem hambúrguer): L.fundos = {chapa, derretido, fome, explosao} -> caminhos em img/
+if (L.fundos) for (const [k, f] of Object.entries(L.fundos)) {
+  if (k === 'explosao') { const e = document.querySelector('#intro .i-explo'); if (e) e.src = f; continue; }
+  const el = document.querySelector('#' + k + ' .fundo'); if (el) el.style.backgroundImage = `url("${f}")`;
 }
 const ESCOLHA = FH.length ? null : (function(){
   const fixo = L.porDentro ? porCod(L.porDentro) : null;

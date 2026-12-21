@@ -65,6 +65,11 @@ window.LOJA={
   "pao-com-calabresa-frita",
   "cuscuz-3-queijos"
  ],
+ "fundos": {
+  "chapa": "img/fundo-chapa.webp",
+  "derretido": "img/fundo-derretido.webp",
+  "fome": "img/fundo-fome.webp"
+ },
  "horarioTexto": [
   "Segunda a sexta: 7h30 às 18h",
   "Sábado: 7h30 às 17h",

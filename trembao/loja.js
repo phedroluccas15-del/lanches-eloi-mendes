@@ -70,6 +70,7 @@ window.LOJA={
   "derretido": "img/fundo-derretido.webp",
   "fome": "img/fundo-fome.webp"
  },
+ "fotoIntro": "img/intro.webp",
  "horarioTexto": [
   "Segunda a sexta: 7h30 às 18h",
   "Sábado: 7h30 às 17h",

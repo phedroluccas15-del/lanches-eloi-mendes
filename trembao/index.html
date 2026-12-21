@@ -1114,7 +1114,7 @@ addEventListener('scroll', rolou, {passive:true}); rolou();
     requestAnimationFrame(loop);
   })();
   const burger = intro.querySelector('.i-burger');
-  if (FH.length) { burger.src = FH[0].foto; burger.classList.add('foto'); }
+  if (L.fotoIntro || FH.length) { burger.src = L.fotoIntro || FH[0].foto; burger.classList.add('foto'); }
   const T = (ms, f) => setTimeout(() => { if (!acabou) f(); }, ms);
   T(150, () => intro.querySelector('.i-brilho').style.opacity = 1);
   T(450, () => burger.classList.add('voa'));

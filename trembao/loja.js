@@ -61,7 +61,9 @@ window.LOJA={
  "fotosHero": [
   "pao-com-pernil-ao-molho",
   "pao-com-linguica-toscana",
-  "pao-com-calabresa-frita"
+  "cuscuz-com-carne-seca",
+  "pao-com-calabresa-frita",
+  "cuscuz-3-queijos"
  ],
  "horarioTexto": [
   "Segunda a sexta: 7h30 às 18h",
